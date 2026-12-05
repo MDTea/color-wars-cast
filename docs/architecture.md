@@ -113,3 +113,8 @@ flowchart LR
 ## Board format
 
 A board is a 1224-character string: 34 rows of 36 squares, row by row. Square (row, col) is at index `(row - 1) * 36 + (col - 1)`. `.` is empty, `R` red, `B` blue, `#` a wall, `*` a bomb.
+
+## Pricing page and comments (proposal, not graded)
+
+- `/pricing` shows the subscription and the add-ons from `lib/cast/plans.ts`. The numbers come from `ECONOMICS.md`. Nothing can be bought: the app takes no payments.
+- Each watch page has a comment section (`components/comments.tsx`). Comments are saved in the viewer's browser only (`localStorage`, one list per game). The 5 free emojis add to a comment. The 5 premium stickers are locked previews.

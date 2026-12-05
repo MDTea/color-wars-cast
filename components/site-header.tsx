@@ -17,7 +17,13 @@ export function SiteHeader() {
             <span className="text-blue-team">Cast</span>
           </span>
         </Link>
-        <span className="ml-auto text-xs text-muted-foreground">
+        <Link
+          href="/pricing"
+          className="ml-auto text-sm text-muted-foreground hover:text-foreground"
+        >
+          Pricing
+        </Link>
+        <span className="text-xs text-muted-foreground">
           CIS 591 class example
         </span>
       </div>

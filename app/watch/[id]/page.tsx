@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
+import { Comments } from "@/components/comments";
 import { Replay } from "@/components/replay";
+
+/** The comment section for this game, found from the page's id. */
+async function GameComments({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <Comments gameId={id} />;
+}
 
 export default function WatchPage({ params }: PageProps<"/watch/[id]">) {
   return (
@@ -20,6 +27,9 @@ export default function WatchPage({ params }: PageProps<"/watch/[id]">) {
           }
         >
           <Replay params={params} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <GameComments params={params} />
         </Suspense>
       </main>
     </>
